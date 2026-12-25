@@ -1010,3 +1010,14 @@ fn smoke_fuzz_usage_cache_pages_issue_10746() {
         rustfs_fuzz::fuzz_usage_cache_pages(input);
     }
 }
+
+#[test]
+fn smoke_fuzz_post_policy_lifetime_issue_10856() {
+    rustfs_fuzz::verify_post_policy_lifetime_boundaries();
+    for input in synthetic_corpus(0x1085_6000_0001, 128) {
+        rustfs_fuzz::fuzz_post_policy_lifetime(&input);
+    }
+    rustfs_fuzz::fuzz_post_policy_lifetime(&[]);
+    rustfs_fuzz::fuzz_post_policy_lifetime(&[0u8; 16]);
+    rustfs_fuzz::fuzz_post_policy_lifetime(&[0xFFu8; 16]);
+}
